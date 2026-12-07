@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Rodríguez · marviolet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23b9a8f5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%237b5cf0'/%3E%3C/svg%3E">
+<meta name="description" content="Michael Rodríguez, Technical Team Lead y desarrollador frontend en Barranquilla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&family=Rubik:wght@800&display=swap" rel="stylesheet">
+<script src="assets/config.js"></script>
+<style>
+:root{--bg:#fffcf7;--fg:#2b2b33;--muted:#77737f;--card:#f6f1ea;--line:#ece5dc;
+ --mint:#d6f1e3;--lav:#e6defc;--peach:#fde1d3;--butter:#fbf0c4;--sky:#d8ebfb;--rose:#fbdbe6;
+ --blue:#2b2b33;--blue2:#e6defc;--accent:#7b5cf0;--green:#3fb47f;--yellow:#e9a23b}
+[data-theme="dark"]{--bg:#17161c;--fg:#efeaf5;--muted:#a49fae;--card:#211f28;--line:#2e2b37;
+ --mint:#1f3a2f;--lav:#2d2645;--peach:#41291f;--butter:#3b3520;--sky:#1d3043;--rose:#3e2230;--blue:#efeaf5;--accent:#b6a6ff}
+[data-theme="dark"] .btn:not(.ghost){color:#17161c}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(38% 32% at 88% 8%,var(--lav),transparent 70%),radial-gradient(34% 30% at 6% 34%,var(--mint),transparent 70%),radial-gradient(36% 30% at 70% 70%,var(--peach),transparent 70%),radial-gradient(30% 26% at 15% 96%,var(--sky),transparent 70%);filter:blur(30px);opacity:.85}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);isolation:isolate;color:var(--fg);font-family:"Roboto Mono",ui-monospace,monospace;font-weight:300;font-size:18px;line-height:1.6;transition:background .2s,color .2s}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+.title{font-family:Rubik,system-ui,sans-serif;font-weight:800;text-transform:uppercase;font-size:40px;line-height:1.1;letter-spacing:.2px}
+.brand{position:fixed;top:24px;left:24px;z-index:5;font-family:Rubik,sans-serif;font-weight:800;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:20px;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.brand i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,var(--accent) 35%,#b9a8f5 36%)}
+.brand span{color:var(--accent)}.brand b{font-weight:800}
+.theme{position:fixed;top:20px;right:20px;width:40px;height:40px;border-radius:50%;border:0;background:var(--butter);color:var(--fg);cursor:pointer;display:grid;place-items:center;z-index:5}
+.theme svg{width:20px;height:20px}
+
+/* HERO */
+.hero{min-height:88vh;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center;padding:80px 0 40px}
+.role{font-weight:700;font-size:22px;text-transform:uppercase;margin-top:12px;line-height:1.35}
+.role a{color:var(--accent);text-decoration:none}
+.social{display:flex;gap:14px;margin:22px 0}
+.social a{width:28px;height:28px;display:grid;place-items:center;opacity:.85;transition:opacity .15s,transform .15s}
+.social a:hover{opacity:1;transform:translateY(-2px)}
+.social svg{width:24px;height:24px;fill:currentColor}
+.tag{font-size:20px;max-width:540px}
+.btn{display:inline-block;margin-top:28px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:12px 26px;border-radius:20px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--blue) 35%,transparent)}
+.btn.ghost{background:var(--lav);color:var(--fg);margin-left:10px}
+.photo{width:300px;height:300px;border-radius:50%;background:conic-gradient(from 210deg,var(--lav),var(--mint),var(--butter),var(--peach),var(--rose),var(--lav));display:grid;place-items:center;color:var(--fg);box-shadow:0 0 0 10px color-mix(in srgb,var(--bg) 70%,transparent);font-family:Rubik,sans-serif;font-weight:800;font-size:96px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+section{padding:70px 0}
+.sub{color:var(--muted);margin-top:10px;max-width:640px}
+
+/* QUIÉN SOY */
+.about p{margin-top:20px;max-width:760px}
+.about b{font-weight:700}
+
+/* PROYECTOS */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:36px}
+.card{background:color-mix(in srgb,var(--mint) 55%,var(--bg));border-radius:20px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.shot{height:250px;background:linear-gradient(160deg,var(--mint),var(--sky));display:flex;align-items:flex-end;justify-content:center;gap:16px;padding-top:26px;overflow:hidden}
+
+.phone{width:150px;height:240px;background:#fff;border-radius:22px 22px 0 0;border:6px solid #222;border-bottom:0;padding:12px 10px;font-size:9px;line-height:1.3;color:#222;font-weight:400}
+.phone.back{transform:translateY(24px);opacity:.92}
+.phone .h{font-weight:700;font-size:8px;color:#888;text-transform:uppercase}
+.phone .big{font-family:Rubik,sans-serif;font-size:20px;margin:2px 0 8px}
+.phone .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eee}
+.phone .bar{height:5px;border-radius:3px;background:#eee;margin:3px 0 7px;overflow:hidden}
+.phone .bar i{display:block;height:100%;background:#8fd6b4}
+.phone .bar.b i{background:#b9a8f5}.phone .bar.c i{background:#f6b394}
+.phone .chip{display:inline-block;background:#e6defc;color:#5b47c9;border-radius:8px;padding:2px 6px;font-weight:700;margin-bottom:6px}
+.body{padding:22px 24px 26px;flex:1;display:flex;flex-direction:column}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.name{font-weight:700;font-size:22px}
+.badge{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;text-transform:uppercase;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 0 rgba(234,179,8,.6);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 7px rgba(234,179,8,0)}100%{box-shadow:0 0 0 0 rgba(234,179,8,0)}}
+.desc{font-size:14px;margin-top:10px}
+.feat{font-size:14px;margin:12px 0 0 18px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.stack span{background:color-mix(in srgb,var(--bg) 70%,transparent);font-size:12px;border:1px solid var(--line);border-radius:12px;padding:2px 10px;font-weight:400}
+.empty{border:2px dashed color-mix(in srgb,var(--accent) 35%,transparent);background:color-mix(in srgb,var(--lav) 45%,transparent);box-shadow:none;align-items:center;justify-content:center;text-align:center;padding:40px;min-height:300px}
+.empty .name{color:var(--muted)}
+.empty .desc{color:var(--muted)}
+
+/* BITÁCORA */
+.log{margin-top:40px;background:color-mix(in srgb,var(--peach) 60%,var(--bg));border-radius:20px;padding:28px}
+.log h3{font-weight:700;font-size:18px;text-transform:uppercase;display:flex;justify-content:space-between}
+.log h3 span{color:var(--accent)}
+.prog{height:8px;background:color-mix(in srgb,var(--fg) 8%,transparent);border-radius:4px;margin:14px 0 18px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#8fd6b4,#b9a8f5,#f6b394);border-radius:4px;transition:width .6s}
+.steps{list-style:none;font-size:14px}
+.steps li{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:"○";color:var(--muted)}
+.steps li.done::before{content:"●";color:var(--green)}
+.steps li.cur::before{content:"◐";color:var(--accent)}
+.steps li.done{color:var(--muted);text-decoration:line-through}
+.steps small{margin-left:auto;color:var(--muted);white-space:nowrap}
+
+/* EXPERIENCIA */
+.jobs{list-style:none;margin-top:30px}
+.jobs li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.jobs .yr{font-size:13px;font-weight:700;align-self:start;justify-self:start;padding:3px 12px;border-radius:12px;background:var(--sky)}
+.jobs li:nth-child(2) .yr{background:var(--mint)}.jobs li:nth-child(3) .yr{background:var(--lav)}.jobs li:nth-child(4) .yr{background:var(--peach)}.jobs li:nth-child(5) .yr{background:var(--butter)}
+.jobs b{font-weight:700}
+.jobs p{font-size:15px;margin-top:4px}
+
+/* CONTACTO */
+.contact p{margin-top:16px;max-width:640px}
+footer{color:var(--muted);font-size:14px;padding:30px 0 50px;border-top:1px solid var(--line)}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:90px}
+  .photo{width:180px;height:180px;font-size:60px;order:-1}
+  .grid{grid-template-columns:1fr}
+  .title{font-size:32px}
+  .jobs li{grid-template-columns:1fr;gap:4px}
+  .btn.ghost{margin-left:0}
+}
+</style>
+</head>
+<body>
+<a class="brand" href="#" aria-label="marviolet, inicio"><i></i><b>mar<span>violet</span></b></a>
+<button class="theme" id="theme" aria-label="Cambiar tema">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+
+<div class="wrap">
+<header class="hero">
+  <div>
+    <h1 class="title">Michael Rodríguez</h1>
+    <p class="role">Technical Team Lead en <a href="https://www.linkedin.com/in/michael-rodriguez-polo/" target="_blank" rel="noopener">Reimagine</a></p>
+    <nav class="social" aria-label="Redes">
+      <a data-wa="Hola Michael, vi tu página." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4z"/></svg></a>
+      <a href="https://www.linkedin.com/in/michael-rodriguez-polo/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+      <a href="https://github.com/MichaelRg11" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+    </nav>
+    <p class="tag">Desarrollador frontend y móvil desde Barranquilla. Lidero equipos de día y construyo mis propios productos de noche.</p>
+    <a class="btn" href="#quien-soy">Conóceme</a><a class="btn ghost" href="#proyectos">Ver proyectos</a>
+  </div>
+  <div class="photo" id="photo">MR</div>
+</header>
+
+<section id="quien-soy" class="about">
+  <h2 class="title">Quién soy</h2>
+  <p>Soy ingeniero de sistemas de la <b>Universidad Simón Bolívar</b> y llevo unos seis años construyendo software. Empecé en Barranquilla haciendo de todo un poco: PHP, .NET, SQL, lo que hiciera falta para sacar el proyecto.</p>
+  <p>Con el tiempo me quedé con lo que más disfruto: <b>las interfaces</b>. React, React Native y TypeScript son mi día a día. En ADO trabajé en el onboarding y la validación de identidad (KYC) de Juriscoop, y desde 2023 estoy en <b>Reimagine</b>, donde lidero el frontend de una fintech: la app Hola para Tu Respaldo Seguro, una consola multi-tenant y un SDK web.</p>
+  <p>Ahora quiero algo más: construir productos propios, desde cero y en público. Esta página es la bitácora de eso.</p>
+</section>
+
+<section id="proyectos">
+  <h2 class="title">Proyectos</h2>
+  <p class="sub">Todo lo que aparece aquí lo estoy construyendo desde cero. Pocos, pero míos.</p>
+
+  <div class="grid">
+    <article class="card">
+      <div class="shot" aria-hidden="true">
+        <div class="phone back">
+          <span class="chip">Pareja</span>
+          <div class="h">Balance</div>
+          <div class="big">$42.300</div>
+          <div class="row"><span>Mercado</span><span>$180k</span></div>
+          <div class="row"><span>Arriendo</span><span>$900k</span></div>
+          <div class="row"><span>Cine</span><span>$46k</span></div>
+        </div>
+        <div class="phone">
+          <div class="h">1ª quincena · dic</div>
+          <div class="big">$1.240.000</div>
+          <div class="h">Comida</div><div class="bar"><i style="width:62%"></i></div>
+          <div class="h">Transporte</div><div class="bar b"><i style="width:38%"></i></div>
+          <div class="h">Ocio</div><div class="bar c"><i style="width:81%"></i></div>
+          <div class="row"><span>NFC · Visa ••42</span><span>-$18k</span></div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="head"><h3 class="name">Quincena</h3><span class="badge"><i class="dot"></i>En construcción</span></div>
+        <p class="desc">App para llevar tus gastos solo, en pareja o en grupo. Presupuestos por quincena y pagos con el celular registrados solos.</p>
+        <ul class="feat">
+          <li>Gastos personales, en pareja y grupales</li>
+          <li>Tarjetas y pagos NFC asociados a cada cuenta</li>
+          <li>Presupuesto del mes, con cierre configurable</li>
+        </ul>
+        <div class="stack"><span>React Native</span><span>TypeScript</span><span>SQLite</span><span>Supabase</span></div>
+      </div>
+    </article>
+
+    <article class="card empty">
+      <h3 class="name">Próximamente</h3>
+      <p class="desc">El siguiente proyecto sale de lo que aprenda con Quincena.</p>
+    </article>
+  </div>
+
+  <div class="log">
+    <h3>Bitácora de Quincena <span id="pct">0%</span></h3>
+    <div class="prog"><i id="bar"></i></div>
+    <ol class="steps" id="steps">
+      <li class="done">Análisis de funciones y viabilidad <small>7 dic</small></li>
+      <li class="cur">Diseño de flujos y modelo de datos <small>Semana 1</small></li>
+      <li>Gastos personales y categorías <small>Semana 2</small></li>
+      <li>Tarjetas y cuentas <small>Semana 3</small></li>
+      <li>Detección de pagos NFC (Android) <small>Semana 4</small></li>
+      <li>Pareja, grupos y presupuestos <small>Semana 5</small></li>
+      <li>Beta en Google Play <small>Semana 6</small></li>
+    </ol>
+  </div>
+</section>
+
+<section id="experiencia">
+  <h2 class="title">Experiencia</h2>
+  <ul class="jobs">
+    <li><span class="yr">2023 — hoy</span><div><b>Reimagine</b> · Technical Team Lead<p>Frontend de una plataforma fintech: app Hola para Tu Respaldo Seguro, consola multi-tenant y SDK web.</p></div></li>
+    <li><span class="yr">2022 — 2023</span><div><b>ADO</b> · Frontend<p>Onboarding y validación de identidad (KYC) para Juriscoop.</p></div></li>
+    <li><span class="yr">2021 — 2022</span><div><b>Informática y Tributos</b> · Desarrollador</div></li>
+    <li><span class="yr">2021</span><div><b>Cloudnets</b> · Desarrollador</div></li>
+    <li><span class="yr">2020 — 2021</span><div><b>OpenSoft</b> · Desarrollador</div></li>
+  </ul>
+</section>
+
+<section id="contacto" class="contact">
+  <h2 class="title">Contacto</h2>
+  <p>¿Tienes una idea, un proyecto o solo quieres hablar de producto? Escríbeme, respondo rápido.</p>
+  <a class="btn" data-wa="Hola Michael, vi tu página y quiero hablar contigo." target="_blank" rel="noopener">Escríbeme por WhatsApp</a><button class="btn ghost" id="copy">+57 302 272 1117</button>
+</section>
+
+<footer><b style="font-family:Rubik,sans-serif;font-weight:800;color:var(--fg)">mar<span style="color:var(--accent)">violet</span></b> · © 2026 Michael Andrés Rodríguez Polo · Barranquilla, Colombia</footer>
+</div>
+
+<script>
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(a.dataset.wa)});
+const steps=[...document.querySelectorAll('#steps li')];
+const pct=Math.round((steps.filter(s=>s.classList.contains('done')).length+0.5*steps.filter(s=>s.classList.contains('cur')).length)/steps.length*100);
+document.getElementById('pct').textContent=pct+'%';
+setTimeout(()=>document.getElementById('bar').style.width=pct+'%',200);
+const root=document.documentElement,tb=document.getElementById('theme');
+if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark';
+tb.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'':'dark'};
+const cp=document.getElementById('copy');
+cp.onclick=()=>{navigator.clipboard?.writeText('+573022721117').then(()=>{cp.textContent='¡Copiado!';setTimeout(()=>cp.textContent='+57 302 272 1117',1500)})};
+</script>
+</body>
+</html>
