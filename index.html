@@ -235,7 +235,6 @@ const pct=Math.round((steps.filter(s=>s.classList.contains('done')).length+0.5*s
 document.getElementById('pct').textContent=pct+'%';
 setTimeout(()=>document.getElementById('bar').style.width=pct+'%',200);
 const root=document.documentElement,tb=document.getElementById('theme');
-if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark';
 tb.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'':'dark'};
 const cp=document.getElementById('copy');
 cp.onclick=()=>{navigator.clipboard?.writeText('+573022721117').then(()=>{cp.textContent='¡Copiado!';setTimeout(()=>cp.textContent='+57 302 272 1117',1500)})};

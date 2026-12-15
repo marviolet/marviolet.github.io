@@ -208,7 +208,6 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 48px;border-top:1px soli
 <script>
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(a.dataset.wa)});
 const root=document.documentElement;
-if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark';
 document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'':'dark'};
 </script>
 </body>
